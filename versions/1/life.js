@@ -1,0 +1,19 @@
+// Growth and the wider world: skills, experience, seasons, weather, bounties, blessings.
+export const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'], SEASON_DAYS = 32;
+export const season = day => { const n = Math.floor((day - 1) / SEASON_DAYS); return { i: n % 4, name: SEASONS[n % 4], day: (day - 1) % SEASON_DAYS + 1, year: Math.floor(n / 4) + 1 }; };
+export const bloodMoon = (day, every = 8) => day % every === 0;
+export const SKIES = [{ rain: .42, fog: .1 }, { rain: .2 }, { rain: .36, fog: .2 }, { snow: .55 }];
+export const xpFor = level => 25 + level * 15;
+const S = (branch, name, max, text, need) => ({ branch, name, max, text, need });
+export const SKILLS = {
+  might: S('Might', 'Strength', 5, r => `+${r * 6}% weapon damage`), breaker: S('Might', 'Heavy hand', 3, r => `Heavy attacks cost ${r * 12}% less stamina`, ['might', 2]), crit: S('Might', 'Executioner', 4, r => `${r * 5}% chance to hit for 175% damage`, ['breaker', 1]), marks: S('Might', 'Marksman', 4, r => `+${r * 8}% arrow damage`, ['might', 3]),
+  vital: S('Vigour', 'Vitality', 5, r => `+${r * 10} health`), wind: S('Vigour', 'Endurance', 5, r => `+${r * 15} stamina`, ['vital', 1]), skin: S('Vigour', 'Thick skin', 4, r => `Take ${r * 4}% less damage`, ['vital', 3]), gut: S('Vigour', 'Iron stomach', 3, r => `Hunger falls ${r * 14}% slower`, ['wind', 1]),
+  quarry: S('Craft', 'Quarryman', 5, r => `Break blocks ${r * 12}% faster`), fortune: S('Craft', 'Fortune', 4, r => `${r * 10}% chance of double ore`, ['quarry', 2]), care: S('Craft', 'Careful hands', 4, r => `Tools and armour wear ${r * 12}% slower`, ['quarry', 1]), haggle: S('Craft', 'Silver tongue', 3, r => `${r * 10}% more klips from bounties`, ['care', 1]),
+  foot: S('Wanderer', 'Fleet foot', 4, r => `Run ${r * 3}% faster`), roll: S('Wanderer', 'Acrobat', 4, r => `Rolls and jumps cost ${r * 12}% less stamina`, ['foot', 1]), rider: S('Wanderer', 'Rider', 3, r => `Horses run ${r * 7}% faster`, ['foot', 2]), lore: S('Wanderer', 'Old lore', 4, r => `+${r * 8}% experience`, ['roll', 1]),
+};
+export const BUFFS = { might: { name: 'Might', text: '+25% damage' }, haste: { name: 'Haste', text: '+20% speed' }, guard: { name: 'Stoneskin', text: '20% less damage' } };
+const HUNT = [['zombie', 'zombies', 6, 5], ['skeleton', 'skeletons', 5, 6], ['husk', 'Husks', 4, 9], ['archer', 'Bone Archers', 3, 9], ['ashling', 'Ashlings', 6, 4], ['cairn', 'Cairns', 2, 16]];
+export function bounties(seed, day, level = 0) { const out = [], pool = [...HUNT]; let h = (seed * 7919 + day * 104729) >>> 0; const r = () => (h = (Math.imul(h ^ (h >>> 15), 2246822519) + 1013) >>> 0) / 4294967296; for (let i = 0; i < 3; i++) { const [kind, name, n, pay] = pool.splice(Math.floor(r() * pool.length), 1)[0], k = n + Math.floor(r() * 3); out.push({ key: day + ':' + seed + ':' + i, kind, name, n: k, pay: Math.round(k * pay * 1.4 * (1 + level * .12) * 1.6) * 100, xp: Math.round(k * pay * 2.4 * (1 + level * .07)), text: `Slay ${k} ${name}` }); } out.push({ key: day + ':' + seed + ':3', kind: 'outpost', name: 'enemy outposts', n: 1, pay: Math.round(90 * (1 + level * .12)) * 100, xp: Math.round(120 * (1 + level * .07)), text: 'Clear an enemy outpost' }); return out; }
+export function fresh(c) { // defaults for new and older characters
+  c.gear ||= []; if (c.gear.length < 11 && c.level > 0) c.vet = true; while (c.gear.length < 11) c.gear.push(null); c.vanity ||= Array(11).fill(null); c.hide ||= {}; c.heat ??= 0; if (!c.klips) { c.klips = 1; c.coins = (c.coins || 0) * 60; if (c.bounty && !c.bounty.pay) c.bounty.pay = (c.bounty.silver || 20) * 100; for (const s of [...c.bag, ...c.gear]) if (s && /^shield_/.test(s.id) && s.d > 96) delete s.d; } c.xp ??= 0; c.level ??= 0; c.points ??= 0; c.skills ||= {}; c.food ??= 100; c.stUp ??= 0; c.buffs ||= {}; c.did ||= {}; c.adv ||= {}; c.tale ||= 0; delete c.flasks; return c;
+}

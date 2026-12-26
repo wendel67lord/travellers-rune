@@ -1,0 +1,1 @@
+{ "name": "travellers-rune", "productName": "Travellers Rune", "version": "2.1.0", "description": "Dark fantasy survival", "main": "main.js", "private": true, "updates": "https://raw.githubusercontent.com/wendel67lord/travellers-rune/main/" }

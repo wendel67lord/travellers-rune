@@ -1,0 +1,102 @@
+{
+ "build": 1,
+ "name": "1.0",
+ "shell": 1,
+ "notes": [
+  "The game now updates itself"
+ ],
+ "files": [
+  {
+   "name": "audio.js",
+   "sha256": "87b7529bfe68456a3e659366f0683b21f03d69139689cec83406c4b72f2eecca"
+  },
+  {
+   "name": "body.js",
+   "sha256": "98d6eb17176c988017ea1816397112022febd5b0cef5845101dc144615efcb54"
+  },
+  {
+   "name": "fade.js",
+   "sha256": "95a97969363e42a7a36c7f719bbe4117a0273c8b0e511d12913b16d848f120d8"
+  },
+  {
+   "name": "flora.js",
+   "sha256": "eb1a795fcb208f815c7a9d6a22eb6438fb2429052396a035b91b62ca5a338798"
+  },
+  {
+   "name": "fx.js",
+   "sha256": "d9518673c32ef783d44e30e7d7e9e4af03232feb25d414c4bf580b11923084b8"
+  },
+  {
+   "name": "index.html",
+   "sha256": "e768291fcef8170fd8c6def269982dd0383e27f96a8c4f217eb1c8253dabe6d2"
+  },
+  {
+   "name": "items.js",
+   "sha256": "2e21d98aac6d383b702afda62e64e7fdcbf3db48aba4e45ab5c975c5d09a4600"
+  },
+  {
+   "name": "king.js",
+   "sha256": "3c35959577453156cbfdd20c32bde155453ebfe14f822a4760b6951ea7696a85"
+  },
+  {
+   "name": "life.js",
+   "sha256": "40cd18e6b1ceadb8bb77438a24e26a11d2c4a1b957320af5e7e3837085f7b96e"
+  },
+  {
+   "name": "main.js",
+   "sha256": "c9dc40d31162f7ed79ea194b418be0a4ea7835ac3f2d14ba1da08968dbad3507"
+  },
+  {
+   "name": "models.js",
+   "sha256": "d77d6df825fa564eecd8ad9377f51506fe556632705867dab2893dd2946b9639"
+  },
+  {
+   "name": "pets.js",
+   "sha256": "3d4b85493441865f04585f95a4f4cc64aa723875aa87e30cfe26084b3f099047"
+  },
+  {
+   "name": "pond.js",
+   "sha256": "ead5cd669d376a017113b0e117a78352e4c692037be3c7abcf2f6cf63947cd23"
+  },
+  {
+   "name": "realm.js",
+   "sha256": "e7467db3ed237cae6f313601d04a616cf5bb2f84048bdcde02924db3a74dd142"
+  },
+  {
+   "name": "render.js",
+   "sha256": "94aeb2a161f0dd18c7a86d5ec8ef90b0e8c240c32286c39f3156fb83beb89447"
+  },
+  {
+   "name": "saves.js",
+   "sha256": "ed5459ca52b1b5a412977f2bc8be0c87d86dbc043719867e5103ce1b4c4c1a75"
+  },
+  {
+   "name": "sim.js",
+   "sha256": "bbef67816e028546ebf6dd5bf67a6a1e798ce3077d62bd42024732e7aaee275d"
+  },
+  {
+   "name": "spells.js",
+   "sha256": "3b5d62dcaf2fe7d0381462d08e7e1f33fe451cf0a2495149a3558b51846800e8"
+  },
+  {
+   "name": "story.js",
+   "sha256": "e0ce669c24e5f31a19ec6719394febd2a813ee150b8e39cc2bdd236b30773c6c"
+  },
+  {
+   "name": "terrain.js",
+   "sha256": "748807b87ccfb67da3da71aee2785fa0b138bf4a49e4aa8adc8d2b93f53b0da9"
+  },
+  {
+   "name": "textures.js",
+   "sha256": "152ca86a12307103fc6a7a95d87c648dbf839f8d808de542048f14022c80feba"
+  },
+  {
+   "name": "ui.js",
+   "sha256": "0471d276241203b8d9280bdb7bacfeee43b8aefc01d7a2944da34ced55793788"
+  },
+  {
+   "name": "worldgen.js",
+   "sha256": "751b806b011869e3993714054f44149dcf259aae092e7ac83bb076ab908c0624"
+  }
+ ]
+}
