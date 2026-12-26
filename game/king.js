@@ -20,6 +20,6 @@ export function stepKing(w, e, p, dt) {
   } else if (e.state === 'blades') { if (!e.fired && e.t > .4) { e.fired = true; const n = e.stage > 2 ? 8 : 6; for (let i = 0; i < n; i++) { const a = i * 2.4, r = i ? 1.2 + i * .8 : 0, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r; (w.roots ||= []).push({ x, z, y: groundAt(w, x, z, p.gy + 1.5), t: -i * .2, wind: B.wind, r: B.r, dmg: B.dmg, name: B.name, by: 'king', blade: true }); } } if (e.t > 2.6) rest(); }
   else if (e.state === 'waves') { if (k < .75) turn(8); for (const o of [-.45, 0, .45]) if (k < 1) e.tells.push({ x: e.x, y: e.y, z: e.z, a: e.a + o, len: 11, half: .45, k }); if (k >= 1) { emit(w, 'kingcut', { x: e.x + s * 2, y: e.y, z: e.z + q * 2, a: e.a }); for (const o of [-.45, 0, .45]) (w.shots ||= []).push({ x: e.x + Math.sin(e.a + o), y: e.y + .9, z: e.z + Math.cos(e.a + o), dx: Math.sin(e.a + o), dz: Math.cos(e.a + o), v: 11, dmg: B.dmg, name: B.name, kind: 'king', wave: true, t: 0 }); rest(); } }
   else if (e.state === 'rest' && e.t > e.rest) { go('chase'); e.cool = .5 + Math.random() * .7; }
-  if (!e.dash && p.state !== 'dodge' && p.state !== 'dead' && d < e.r + .4 && d > .01 && Math.abs(p.y - e.y) < 2) move(w, p, (p.x - e.x) / d * (e.r + .4 - d), (p.z - e.z) / d * (e.r + .4 - d));
+  if (!e.dash && p.state !== 'dodge' && !p.marks && p.state !== 'dead' && d < e.r + .4 && d > .01 && Math.abs(p.y - e.y) < 2) move(w, p, (p.x - e.x) / d * (e.r + .4 - d), (p.z - e.z) / d * (e.r + .4 - d));
   return 0;
 }

@@ -14,7 +14,7 @@ export const LOOKS = {
   cloak: ['None', 'Cloak', 'Half cape', 'Scarf'], cloakC: ['#57473f', '#3f4640', '#6b3a30', '#3e4249', '#6e675b', '#2b2a28', '#5a3557', '#8a6a3a'], voice: ['Low', 'Middle', 'High'],
 };
 // Greenery follows the season: fresh in spring, amber in autumn, frosted in winter
-const LEAF = [[.92, 1.1, .85], [1, 1, 1], [1.35, .95, .6], [1.18, 1.2, 1.28]], cacheL = {}; let time4 = 1; export const setSeason = i => { time4 = i; };
+const LEAF = [[.92, 1.1, .85], [1, 1, 1], [1.35, .95, .6], [1.18, 1.2, 1.28]], cacheL = {}; let time4 = 1; export const setSeason = i => { time4 = i; }, seasonOf = () => time4;
 export const leafy = h => cacheL[h + time4] ||= '#' + [1, 3, 5].map((i, k) => Math.min(255, Math.round(parseInt(h.slice(i, i + 2), 16) * LEAF[time4][k])).toString(16).padStart(2, '0')).join('');
 const now0 = () => performance.now() / 1000; import { drawMill } from './millart.js'; import { isMill } from './mill.js';
 export function lampShape(b, l, flash = 0) { const add = (...a) => b.add(l, ...a, 1, 0, flash); add(0, -.05, 0, .03, .12, .03, '#4a4d4e'); add(0, -.13, 0, .2, .05, .2, '#5f6466'); b.add(l, 0, -.27, 0, .17, .2, .17, '#f0b060', 1, 2.6); for (const x of [-.1, .1]) for (const z of [-.1, .1]) add(x, -.27, z, .035, .24, .035, '#5f6466'); add(0, -.4, 0, .24, .05, .24, '#5f6466'); }

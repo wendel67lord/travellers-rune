@@ -1,10 +1,11 @@
 {
- "build": 2,
- "name": "1.1",
+ "build": 3,
+ "name": "1.1.2: Heavy Handed",
  "notes": [
-  "Mills and machines: windmills, waterwheels, shafts, gearboxes and a hand crank",
-  "Millstone, sawmill, trip hammer, bellows, grindstone and hopper",
-  "Bread now takes three flour and any bucket of water. You keep the bucket",
-  "New guide chapter, Machines tab and five advancements"
+  "Nine heavy attacks on right click, and a different move for every swing",
+  "Four new katanas: wooden, rustiron, iron and blightight",
+  "Shields are bigger and easier to find. Attack while blocking to bash",
+  "Land loads much faster when you fly",
+  "New title screen, and hair no longer pokes through helmets"
  ]
 }

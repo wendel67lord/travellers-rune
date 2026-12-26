@@ -98,7 +98,7 @@ export class Quads { constructor(max) { this.max = max; this.d = new Float32Arra
 const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], UU = [[0, 0, -1], [0, 0, 1], [1, 0, 0], [1, 0, 0], [1, 0, 0], [-1, 0, 0]], VV = [[0, 1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1], [0, 1, 0], [0, 1, 0]];
 const PLAIN = BLOCKS.map(b => TILES.indexOf(b.key + 'side')).map((v, i) => /furnace|ironblast|smoker/.test(BLOCKS[i].key) ? v : -1); // ovens show their mouth on one side only
 const full = id => { const b = BLOCKS[id]; return b.solid && !b.prop; }, FULL = BLOCKS.map((b, i) => full(i)), FLUID = BLOCKS.map(b => !!b.fluid), HOLED = BLOCKS.map(b => /leaves|needles/.test(b.key)), SPIN = new Set(['turf', 'dirt', 'leaves', 'bedrock', 'grass', 'podzol', 'greenleaves']), FLIP = new Set(['stone', 'slate', 'drift', 'ore', 'coal', 'ironore', 'goldore', 'path', 'needles', 'sand', 'gravel', 'icerock', 'packedice', 'frostsand', 'blightore', 'obsidian', 'copperore', 'icecoal', 'iceiron', 'dustore', 'voidbrick']), FACE = BLOCKS.map(b => b.tiles?.map(t => tileIndex[t]));
-function facesOf(t, c) {
+export function facesOf(t, c) {
   let seen = false; const out = [], X = c.cx * C, Z = c.cz * C, cap = (x, z) => { const q = t.chunk(x >> 4, z >> 4); return q.cap[(z & 15) * 16 + (x & 15)]; };
   const at = (x, y, z) => y >= 0 && y < H && x >= X && x < X + 16 && z >= Z && z < Z + 16 ? c.d[y * 256 + (z - Z) * 16 + x - X] : t.get(x, y, z);
   // Solid rock with nothing but untouched rock around it has no faces, so skip it early.
@@ -139,18 +139,27 @@ export function createRenderer(canvas, small) {
   function plants(seen) { for (const m of meshes.values()) if (m.pn && (!seen || seen(m))) { gl.bindVertexArray(m.pv); gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, m.pn); } }
   const drop = m => { gl.deleteBuffer(m.buf); gl.deleteVertexArray(m.vao); if (m.pb) { gl.deleteBuffer(m.pb); gl.deleteVertexArray(m.pv); } };
   const screen = (p, to, w, h, set) => { gl.bindFramebuffer(gl.FRAMEBUFFER, to); gl.viewport(0, 0, w, h); gl.useProgram(p.p); set(p.u); gl.bindVertexArray(ev); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  const make = (k, c) => { const m = { cx: c.cx, cz: c.cz, vao: gl.createVertexArray(), buf: gl.createBuffer() }; gl.bindVertexArray(m.vao); gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); for (const l of [0, 1]) { gl.enableVertexAttribArray(l); gl.vertexAttribIPointer(l, 4, gl.UNSIGNED_BYTE, 8, l * 4); gl.vertexAttribDivisor(l, 1); } meshes.set(k, m); gl.bindVertexArray(null); return m; };
+  const faces = (m, f, wet) => { gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); gl.bufferData(gl.ARRAY_BUFFER, f, gl.STATIC_DRAW); m.n = f.length / 8; m.wet = wet; };
+  const sow = (m, g, when) => { m.stale = when; m.pn = g.length / 18; if (!m.pn) return; gl.bindVertexArray(null); if (!m.pb) { m.pb = gl.createBuffer(); m.pv = boxArray(m.pb); gl.bindVertexArray(null); } gl.bindBuffer(gl.ARRAY_BUFFER, m.pb); gl.bufferData(gl.ARRAY_BUFFER, g, gl.STATIC_DRAW); };
+  const take = (self, t, j, r) => { const c = t.adopt(j.cx, j.cz, r.d, r.cap, r.props, j.tick); if (meshes.has(j.k)) return; if ((t.touched.get(j.k) || 0) > j.tick) return; const m = make(j.k, c); m.tick = j.tick; faces(m, r.f, r.wet); sow(m, r.g, j.stale); c.wet = r.wet; c.dirty = false; };
   return {
-    grow: null, // fills `garden` with the plants and litter of one chunk
+    count: () => meshes.size, grow: null, // fills `garden` with the plants and litter of one chunk
     restock() { stale++; }, // the season turned: every plant is due a new colour
     // Build the closest missing or changed chunks first; drop far ones.
-    stream(t, x, z, budget, R) { const cx = Math.floor(x) >> 4, cz = Math.floor(z) >> 4, want = [], n = Math.ceil(R / 16);
-      for (let a = -n; a <= n; a++) for (let b = -n; b <= n; b++) { const mx = (cx + a) * 16 + 8 - x, mz = (cz + b) * 16 + 8 - z, d = Math.hypot(mx, mz); if (d > R + 9) continue; const X = (cx + a) * 16, Z = (cz + b) * 16; if (X + 16 <= -t.half || X >= t.half || Z + 16 <= -t.half || Z >= t.half) continue; const k = t.key(cx + a, cz + b), c = t.chunk(cx + a, cz + b), m = meshes.get(k); if (!m || c.dirty) want.push([m ? d - 100 : d, k, c]); else if (m.stale !== stale) want.push([d + 200, k, c]); }
-      want.sort((a, b) => a[0] - b[0]); const t0 = performance.now(), late = () => budget < 50 && performance.now() - t0 > 4.5; let done = 0; for (const [d, k, c] of want.slice(0, budget)) { let m = meshes.get(k); if (!m && d > 16) { for (const [a, e] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { if (late()) break; t.chunk(c.cx + a, c.cz + e); } if (late()) break; } else if (done && d > 0 && late()) break; done++; const f = !m || c.dirty ? facesOf(t, c) : null; c.dirty = false; if (!m) { m = { cx: c.cx, cz: c.cz, vao: gl.createVertexArray(), buf: gl.createBuffer() }; gl.bindVertexArray(m.vao); gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); for (const l of [0, 1]) { gl.enableVertexAttribArray(l); gl.vertexAttribIPointer(l, 4, gl.UNSIGNED_BYTE, 8, l * 4); gl.vertexAttribDivisor(l, 1); } meshes.set(k, m); } gl.bindVertexArray(null);
-        if (f) { gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); gl.bufferData(gl.ARRAY_BUFFER, f, gl.STATIC_DRAW); m.n = f.length / 8; m.wet = c.wet; }
-        if (this.grow) { garden.n = 0; this.grow(t, c, garden); m.stale = stale; if (garden.n) { if (!m.pb) { m.pb = gl.createBuffer(); m.pv = boxArray(m.pb); gl.bindVertexArray(null); } gl.bindBuffer(gl.ARRAY_BUFFER, m.pb); gl.bufferData(gl.ARRAY_BUFFER, garden.d.subarray(0, garden.n * 18), gl.STATIC_DRAW); } m.pn = garden.n; } }
-      for (const [k, m] of meshes) if (Math.hypot(m.cx * 16 + 8 - x, m.cz * 16 + 8 - z) > R + 34) { drop(m); meshes.delete(k); }
-      if (t.chunks.size > 700) for (const [k, c] of t.chunks) if (!meshes.has(k) && Math.hypot(c.cx * 16 - x, c.cz * 16 - z) > 120) t.chunks.delete(k); return want.length - done; },
-    clear() { for (const m of meshes.values()) drop(m); meshes.clear(); },
+    seasonOf: null, crew: null,
+    // Land near you is built first, land you are heading for next. Other cores do the work; this one only does it when they cannot, or when you have just changed something
+    stream(t, x, z, budget, R, vx = 0, vz = 0) {
+      const cx = Math.floor(x) >> 4, cz = Math.floor(z) >> 4, want = [], crew = budget < 50 && this.crew?.ready ? this.crew : null, far = crew ? R + 26 : R, n = Math.ceil((far + 20) / 16), t0 = performance.now(); crew?.land(t, (j, r) => take(this, t, j, r)); let missing = 0;
+      for (let a = -n; a <= n; a++) for (let b = -n; b <= n; b++) { const mx = (cx + a) * 16 + 8 - x, mz = (cz + b) * 16 + 8 - z, d = Math.hypot(mx, mz), ahead = crew ? Math.max(0, Math.min(20, (mx * vx + mz * vz) / (d || 1) * 1.2)) : 0; if (d > far + 9 + ahead) continue; const X = (cx + a) * 16, Z = (cz + b) * 16; if (X + 16 <= -t.half || X >= t.half || Z + 16 <= -t.half || Z >= t.half) continue;
+        const k = t.key(cx + a, cz + b), m = meshes.get(k), near = d <= R + 9; let c = t.chunks.get(k); if (!m && near) missing++; if (m && c && !c.dirty && m.stale === stale) continue; if (m && !c) { if (!near) continue; c = t.chunk(cx + a, cz + b); if (m.tick >= (t.touched.get(k) || 0)) { c.dirty = false; if (m.stale === stale) continue; } }
+        if (!m && crew && !(d < R - 14 && crew.slow(k))) { crew.ask(k, cx + a, cz + b, d - ahead, stale, this.seasonOf()); continue; } if (!m && crew && d > R + 9) continue; c ||= t.chunk(cx + a, cz + b); want.push([!m ? d : c.dirty ? d - 100 : d + 200, k, c]); }
+      crew?.send(t); want.sort((a, b) => a[0] - b[0]); const late = () => budget < 50 && performance.now() - t0 > 4.5; let done = 0;
+      for (const [d, k, c] of want.slice(0, budget)) { let m = meshes.get(k); if (!m && d > 16) { for (const [a, e] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { if (late()) break; t.chunk(c.cx + a, c.cz + e); } if (late()) break; } else if (done && d > 0 && late()) break; done++; const f = !m || c.dirty ? facesOf(t, c) : null; c.dirty = false; m ||= make(k, c); m.tick = t.tick; if (f) faces(m, f, c.wet);
+        if (this.grow) { garden.n = 0; this.grow(t, c, garden); sow(m, garden.d.subarray(0, garden.n * 18), stale); } }
+      for (const [k, m] of meshes) if (Math.hypot(m.cx * 16 + 8 - x, m.cz * 16 + 8 - z) > R + 74) { drop(m); meshes.delete(k); }
+      if (t.chunks.size > 1500) for (const [k, c] of t.chunks) if (!meshes.has(k) && Math.hypot(c.cx * 16 - x, c.cz * 16 - z) > 150) t.chunks.delete(k); return crew ? missing : want.length - done; },
+    clear() { for (const m of meshes.values()) drop(m); meshes.clear(); this.crew?.forget(); },
     fade(data, lo = 0, hi = H) { if (hi <= lo) return; bind(2, gl.TEXTURE_3D, ft); gl.texSubImage3D(gl.TEXTURE_3D, 0, 0, 0, lo, 64, 64, hi - lo, gl.RED, gl.UNSIGNED_BYTE, data.subarray(lo * 4096, hi * 4096)); },
     draw(b, q, f) {
       const T = f.tier, K = kit(T), { land, box, plant } = K, sun = f.sun; size(canvas.width, canvas.height, T); const vis = m => { const X = m.cx * 16 + 8 - f.focus[0], Z = m.cz * 16 + 8 - f.focus[2]; return Math.hypot(X, Z) < f.view + 13; };

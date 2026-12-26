@@ -53,7 +53,7 @@ export const SIZES = { Small: 1024, Medium: 1536, Large: 2048, XXXL: 51200 };
 
 export function hashSeed(s) { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
 export class Terrain {
-  constructor({ seed, size = 1024, edits = {}, gen = 1, turned = {} }) { this.turned = turned; this.gen = gen; this.base = gen > 2 ? 34 : 0; this.seed = seed | 0; this.half = size / 2; this.edits = edits; this.chunks = new Map(); }
+  constructor({ seed, size = 1024, edits = {}, gen = 1, turned = {} }) { this.turned = turned; this.gen = gen; this.base = gen > 2 ? 34 : 0; this.seed = seed | 0; this.half = size / 2; this.edits = edits; this.chunks = new Map(); this.tick = 0; this.touched = new Map(); }
   h(x, z, k = 0) { let n = Math.imul(x, 374761393) ^ Math.imul(z, 668265263) ^ Math.imul(k + 1, 1274126177) ^ this.seed; n = Math.imul(n ^ (n >>> 13), 1274126177); n ^= n >>> 16; n = Math.imul(n, 2246822519); return ((n ^ (n >>> 13)) >>> 0) / 4294967296; }
   noise(x, z, s, k) { x /= s; z /= s; const i = Math.floor(x), j = Math.floor(z); let u = x - i, v = z - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); const a = this.h(i, j, k), b = this.h(i + 1, j, k), c = this.h(i, j + 1, k), d = this.h(i + 1, j + 1, k); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
   biome(x, z) { if (this.gen === realm.UNDER) return 'under'; return this.gen > 1 ? gen2.biome(this, x, z) : 'ash'; }
@@ -82,7 +82,7 @@ export class Terrain {
   set(x, y, z, id) {
     if (y < 1 || y >= H || !this.inside(x, z)) return false;
     const c = this.chunk(x >> 4, z >> 4), i = y * 256 + (z & 15) * 16 + (x & 15); c.d[i] = id; (this.edits[(x >> 4) + ',' + (z >> 4)] ||= {})[i] = id; this.settle(c);
-    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const n = this.chunks.get(this.key((x + a * 2) >> 4, (z + b * 2) >> 4)); if (n) n.dirty = true; }
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const n = this.chunks.get(this.key((x + a * 2) >> 4, (z + b * 2) >> 4)); if (n) n.dirty = true; } this.tick++; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) this.touched.set(this.key((x >> 4) + a, (z >> 4) + b), this.tick);
     return true;
   }
   // Trees and buildings can fade when they hide someone. Natural ground cannot, unless a player placed it.
@@ -91,6 +91,9 @@ export class Terrain {
   }
   fades(x, y, z, id = this.get(x, y, z)) { const b = BLOCKS[id]; return b.solid && !b.prop && (!NATURAL.has(id) || (y > 0 && this.edits[(x >> 4) + ',' + (z >> 4)]?.[y * 256 + (z & 15) * 16 + (x & 15)] === id)); }
   natural(id) { return NATURAL.has(id); }
+  adopt(cx, cz, d, cap, props, tick) { // land shaped on another core. Ours wins if we already have it
+    const k = this.key(cx, cz), had = this.chunks.get(k); if (had) return had; const c = { cx, cz, d, cap, props, dirty: false }; this.chunks.set(k, c); if ((this.touched.get(k) || 0) > tick) this.restore(c, d); return c;
+  }
   settle(c) { // cached: highest solid block per column, and the shaped blocks
     c.cap ||= new Uint8Array(256); c.props = [];
     for (let i = 0; i < 256; i++) { let y = H - 1; while (y > 0 && !((BLOCKS[c.d[y * 256 + i]].solid || BLOCKS[c.d[y * 256 + i]].fluid) && !BLOCKS[c.d[y * 256 + i]].prop)) y--; c.cap[i] = y; }

@@ -1,21 +1,26 @@
 {
- "build": 2,
- "name": "1.1",
+ "build": 3,
+ "name": "1.1.2: Heavy Handed",
  "shell": 1,
  "notes": [
-  "Mills and machines: windmills, waterwheels, shafts, gearboxes and a hand crank",
-  "Millstone, sawmill, trip hammer, bellows, grindstone and hopper",
-  "Bread now takes three flour and any bucket of water. You keep the bucket",
-  "New guide chapter, Machines tab and five advancements"
+  "Nine heavy attacks on right click, and a different move for every swing",
+  "Four new katanas: wooden, rustiron, iron and blightight",
+  "Shields are bigger and easier to find. Attack while blocking to bash",
+  "Land loads much faster when you fly",
+  "New title screen, and hair no longer pokes through helmets"
  ],
  "files": [
   {
    "name": "audio.js",
-   "sha256": "b05574e2271e4f003c874b5388aaf5a192ac9749d1c947a7c6a6771a0c96714d"
+   "sha256": "2227d0bbc970794042f3699d35489ecdd8375cceb33030d402d2a07698e3d5b8"
   },
   {
    "name": "body.js",
-   "sha256": "98d6eb17176c988017ea1816397112022febd5b0cef5845101dc144615efcb54"
+   "sha256": "e181e81f7eb2c1c4286ecb6a984915e7d7d0aa2a16d4e4ded99ee036931a3174"
+  },
+  {
+   "name": "crew.js",
+   "sha256": "b3935fc0eedf9741dc852d22654e87fa9fb3ae4427dfeacc1821ffd240d44d95"
   },
   {
    "name": "fade.js",
@@ -31,15 +36,19 @@
   },
   {
    "name": "index.html",
-   "sha256": "a3b5f5092ac4ed55ff66a400ceabf8865e6525c1f1040164f790aa76dcd97bb1"
+   "sha256": "60ef9d14b764a3ac8da69551a303d0bd57c1d86ff3a7c06c3444ba06c6dc63c5"
   },
   {
    "name": "items.js",
-   "sha256": "08ad8647b4ef87977baf8e49903c37dff19339e8c75e3d2ad2dfa2651e634473"
+   "sha256": "9ec6f162ea940acc0529d0e1b789823e2663c2a4c6879c03196185463a58aea0"
   },
   {
    "name": "king.js",
-   "sha256": "3c35959577453156cbfdd20c32bde155453ebfe14f822a4760b6951ea7696a85"
+   "sha256": "95491f4954d844d906d9e607893b047db9f2909b3c37cf1d55194105dbd3cc94"
+  },
+  {
+   "name": "land.js",
+   "sha256": "24fe03af658936a569255374921bd68bef2f7841551a830de467b23767e1b110"
   },
   {
    "name": "life.js",
@@ -47,7 +56,7 @@
   },
   {
    "name": "main.js",
-   "sha256": "df1d634c46ab24669e141831ea66fa0290b44fd24a96ce16a3630d9f85d05f8d"
+   "sha256": "9b452e19b09b5aeb2b9ce5eaa7dd3d2a6eba6e895c03ae9410616c970292853a"
   },
   {
    "name": "mill.js",
@@ -59,7 +68,11 @@
   },
   {
    "name": "models.js",
-   "sha256": "5c60398d9685630b562b6066c68d63585c4b9f24bae05aaf3bb5c7f6f70af8fb"
+   "sha256": "e46d2e5aba85555f03053b6e55375900cac7b6376926c6bd0ab2574caa3721bd"
+  },
+  {
+   "name": "moves.js",
+   "sha256": "68e42496c04a6a3108b5e416291759397df42bc303fb5ef7188d2e177fbda071"
   },
   {
    "name": "pets.js",
@@ -75,7 +88,7 @@
   },
   {
    "name": "render.js",
-   "sha256": "94aeb2a161f0dd18c7a86d5ec8ef90b0e8c240c32286c39f3156fb83beb89447"
+   "sha256": "c882771754dcb90297cca7b3ec47006069c4e97abec12c9e9261b1d9f5ee6377"
   },
   {
    "name": "saves.js",
@@ -83,7 +96,7 @@
   },
   {
    "name": "sim.js",
-   "sha256": "355e3890f314c4989086a2182c7b30a669f0aa6dae5de98e6146db9cdfb8c780"
+   "sha256": "dcffe9daae621dcf63bae7767cb46b50664668f2384bd77e5b9b9add5b58fdef"
   },
   {
    "name": "spells.js",
@@ -91,11 +104,11 @@
   },
   {
    "name": "story.js",
-   "sha256": "eae25eabc027b0541c747226ce6ffb76b446f2d8f8db1064a132486c06af0847"
+   "sha256": "497565d4ac60407d61bc58271a9d3900cda7a122f7daa33ecaca9a4473af9086"
   },
   {
    "name": "terrain.js",
-   "sha256": "7afd6778f1183d019861e8fbaa44ad2be4e241a276c2e49cdf64832e75218e1a"
+   "sha256": "6b6c6357d28b93794d8f0f77bdd39e687ce0d76e8ca50e92083b488eb991f984"
   },
   {
    "name": "textures.js",
@@ -103,7 +116,7 @@
   },
   {
    "name": "ui.js",
-   "sha256": "f8585374ffe8014c40037e3691127a83c1e29eb41b33f1eb1cb48023001d0083"
+   "sha256": "5054bca4645cf411b47de3c71e5b2fe96d570af74e7766694824096d2122cd0d"
   },
   {
    "name": "worldgen.js",
