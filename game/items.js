@@ -12,7 +12,7 @@ const GRADE = { wood: ['poor', 0], stone: ['common', 0], leather: ['common', 0],
 import { SWINGS, HEAVY } from './moves.js';
 const sw = (wind, chain, end, dmg, reach, arc, step, strong) => ({ wind, chain, end, dmg, reach, arc, step, strong });
 export const CLASSES = {
-  fist: { name: 'Fists', swings: SWINGS.fist },
+  fist: { name: 'Fists', swings: SWINGS.fist, heavy: HEAVY.fist },
   sword: { name: 'Sword', info: 'Fast swings, lighter hits. Right click: a rush of five slices.', cost: 1, swings: SWINGS.sword, heavy: HEAVY.sword },
   axe: { name: 'Axe', info: 'Slow and brutal. Best on wood. Right click: a leaping chop.', cost: 1, swings: SWINGS.axe, heavy: HEAVY.axe },
   pick: { name: 'Pickaxe', info: 'Best on stone, ore and stone enemies.', cost: 2, swings: [sw(.16, .44, .5, 10, 1.8, .6, 1.8), sw(.16, .44, .5, 10, 1.8, .6, 1.8)] },

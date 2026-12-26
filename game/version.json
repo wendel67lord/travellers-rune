@@ -1,11 +1,10 @@
 {
- "build": 3,
- "name": "1.1.2: Heavy Handed",
+ "build": 4,
+ "name": "1.1.3: Bare Knuckle",
  "notes": [
-  "Nine heavy attacks on right click, and a different move for every swing",
-  "Four new katanas: wooden, rustiron, iron and blightight",
-  "Shields are bigger and easier to find. Attack while blocking to bash",
-  "Land loads much faster when you fly",
-  "New title screen, and hair no longer pokes through helmets"
+  "The katana's heavy attack has its effects, and no more black squares",
+  "Fists: a six-punch combo",
+  "Right click with empty hands: the Haymaker",
+  "Furnaces show their grille on one side only in your inventory too"
  ]
 }

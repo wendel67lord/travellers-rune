@@ -1,0 +1,28 @@
+// Everything that grows or lies about, built once per chunk and handed to the graphics card. It is there before you can see it.
+import { T, RX, RY, RZ, mul } from './render.js';
+import { BLOCKS, ID } from './terrain.js';
+import { drawProp, leafy } from './models.js';
+export const planted = id => !!BLOCKS[id].weed || id === ID.cane;
+const GRASSY = new Set([ID.grass, ID.podzol, ID.turf, ID.dirt, ID.sand, ID.gravel, ID.frostsand, ID.icerock, ID.packedice, ID.drift]);
+const tint = { grass: ['#59624a', '#6b7554', '#4c5540'], podzol: ['#4f5a44', '#5e6848', '#465040'], turf: ['#6d6a50', '#5b5945', '#7a7458'] };
+const mark = (b, from, v) => { for (let i = from; i < b.n; i++) b.d[i * 18 + 17] = v; }; // -1: never moves. Above 0: leans from this height, less one, so a tall stalk stays in one piece
+export function growChunk(t, c, b) {
+  for (const q of c.props) { if (!planted(q.id)) continue; if (q.id === ID.herb || q.id === ID.tuft) tuft(b, t, q); else { const n = b.n; drawProp(b, t, q); if (q.id === ID.cane) { let y = q.y; while (t.get(q.x, y - 1, q.z) === ID.cane) y--; mark(b, n, y + 1); } } }
+  const X = c.cx * 16, Z = c.cz * 16, G = c.d; for (let z = 0; z < 16; z++) for (let x = 0; x < 16; x++) {
+    const i = z * 16 + x; let y = c.cap[i]; if (G[y * 256 + i] === ID.water) { waterside(b, t, G, i, y, X + x, Z + z); continue; } while (y > 0 && /leaves|needles|log/.test(BLOCKS[G[y * 256 + i]].key)) y--; const id = G[y * 256 + i]; if (!GRASSY.has(id) || G[(y + 1) * 256 + i]) continue; const wx = X + x, wz = Z + z, r = t.h(wx, wz, 171), key = BLOCKS[id].key, a = t.h(wx, wz, 172) * 6.283, m = mul(T(wx + .3 + t.h(wx, wz, 173) * .4, y + 1, wz + .3 + t.h(wx, wz, 174) * .4), RY(a)), shade = y < c.cap[i];
+    const lush = t.noise(wx, wz, 14, 175); if (tint[key]) { const cols = tint[key], n = key === 'turf' ? r < .22 ? 2 : 0 : r < .25 + lush * .45 ? 3 : 0; for (let k = 0; k < n; k++) { const q = k * 2.1 + a, h = .1 + ((r * 37 + k * .37) % 1) * .16; b.add(mul(m, T(Math.sin(q) * .24, 0, Math.cos(q) * .24), RY(q), RX(.22)), 0, h / 2, 0, .05, h, .03, leafy(cols[(k + (r * 9 | 0)) % 3])); } }
+    const n0 = b.n; if (r > .975) stone(b, m, r, key); else if (r > .955 && tint[key]) { b.add(mul(m, RZ(1.5)), 0, 0, 0, .05, .42 + r * .1, .05, '#5d4a3a'); b.add(mul(m, T(.1, .03, .05), RY(.7), RZ(1.4)), 0, 0, 0, .035, .2, .035, '#5d4a3a'); }
+    else if (shade && r > .8 && key !== 'sand') { for (let k = 0; k < 3; k++) b.add(mul(m, T(Math.sin(k * 2.2) * .22, .018 + k * .006, Math.cos(k * 2.2) * .22), RY(k * 1.3), RX(.12)), 0, 0, 0, .13, .015, .09, leafy(['#7a5c3a', '#6b6a3f', '#8a6a42'][k])); if (r > .94) for (const [q, w, h, s] of [[0, 0, .16, .15], [.13, .08, .1, .11]]) { b.add(m, q, h / 2, w, .045, h, .045, '#c9bfa6'); b.add(m, q, h + .02, w, s, .06, s, key === 'podzol' ? '#8a4434' : '#a08158'); b.add(m, q, h + .06, w, s * .6, .03, s * .6, key === 'podzol' ? '#a05a44' : '#b39468'); } }
+    else if (/ice|frost/.test(key) && r < .03) for (const [q, h] of [[-.4, .3], [.1, .46], [.5, .24]]) b.add(mul(m, T(q * .25, 0, q * .1), RZ(-q)), 0, h / 2, 0, .08, h, .08, '#a9cdd8', 1, .12);
+    mark(b, n0, -1);
+  }
+}
+function waterside(b, t, G, i, y, wx, wz) { // weed on the bed, lily pads on top, reeds in the shallows
+  let bed = y; while (bed > 0 && G[bed * 256 + i] === ID.water) bed--; const deep = y - bed, r = t.h(wx, wz, 181), r2 = t.h(wx, wz, 182), a = r2 * 6.283, at = (h, u = 0, v = 0) => mul(T(wx + .5 + u, bed + 1 + h, wz + .5 + v), RY(a)), green = t.noise(wx, wz, 9, 183), pads = t.noise(wx, wz, 8, 184), cold = t.biome(wx, wz);
+  if (deep > 1 && green > .54 && r < .3) for (let k = 0; k < 4; k++) { const q = a + k * 1.7, h = Math.min(1.9, deep - .5, .5 + ((r * 31 + k * .41) % 1) * 1.7); b.add(mul(at(0, Math.sin(q) * .28, Math.cos(q) * .28), RY(q)), 0, h / 2, 0, .11, h, .035, ['#4f6b3c', '#5f7a44', '#6b7f3f', '#456039'][k]); }
+  if (deep < 5 && pads > .6 && r2 < .42 && cold !== 'ash') { const f = mul(T(wx + .5, y + .89, wz + .5), RY(a)); b.add(f, 0, 0, .02, .5, .025, .36, leafy('#5c7a42')); b.add(f, .04, 0, -.02, .34, .026, .5, leafy('#66854a')); if (r2 < .09) { b.add(f, .06, .04, 0, .16, .05, .16, '#d9c3c6'); b.add(f, .06, .07, 0, .07, .05, .07, '#d8b25a'); } }
+  if (deep === 1 && t.noise(wx, wz, 7, 185) > .56 && r < .6) for (let k = 0; k < 3; k++) { const q = a + k * 2.1, m = at(0, Math.sin(q) * .25, Math.cos(q) * .25), h = 1.05 + ((r * 17 + k * .3) % 1) * .4; b.add(mul(m, RZ(.06 * (k - 1))), 0, h / 2, 0, .035, h, .035, leafy('#7a8a4a')); if (k < 2) b.add(m, 0, .9, 0, .085, .24, .085, '#6b4730'); b.add(mul(m, RY(q), RX(.2)), 0, .45, .04, .05, .9, .02, leafy('#6b7a42')); }
+  if (r > .94) { const n0 = b.n, m = at(.03, .1, -.1); b.add(m, 0, 0, 0, .2, .1, .16, '#8a8478'); if (r > .98) b.add(m, .22, 0, .1, .12, .05, .12, '#c9a48a'); mark(b, n0, -1); }
+}
+function stone(b, m, r, key) { const c = /ice|frost/.test(key) ? '#7f98a5' : key === 'sand' ? '#8a8172' : '#7a766e', s = .12 + (r - .975) * 5; b.add(m, 0, s * .3, 0, s * 1.3, s * .7, s, c); b.add(mul(m, RY(.8)), s * .75, s * .18, s * .3, s * .6, s * .4, s * .6, c); }
+function tuft(b, t, q) { const r = t.h(q.x, q.z, 70), dead = q.id === ID.tuft, cols = dead ? ['#7a7458', '#6d6a50', '#8a8060'] : ['#69734f', '#5a6446', '#7a8259'], m = T(q.x + .5, q.y, q.z + .5); for (let i = 0; i < 7; i++) { const a = r * 9 + i * 2.4, d = .1 + (i % 3) * .11, h = .28 + ((r * 13 + i * .37) % 1) * .3, g = mul(m, T(Math.sin(a) * d, 0, Math.cos(a) * d), RY(a), RX(.16 + (i % 3) * .1)); b.add(g, 0, h * .35, 0, .06, h * .7, .035, leafy(cols[i % 3])); b.add(mul(g, T(0, h * .68, 0), RX(.35)), 0, h * .17, 0, .045, h * .36, .03, leafy(cols[(i + 2) % 3])); } }

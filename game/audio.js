@@ -45,6 +45,7 @@ const VOICE = { Low: [118, 1], Middle: [172, 1.12], High: [238, 1.26] };
 
 const drip = (at, v = .4) => modes(at, [[vary(520, .3), .6, .09], [vary(980, .3), .3, .06]], v, .55);
 export const SOUNDS = {
+  punch: e => { thump(0, e.big ? 170 : 210, e.big ? 44 : 78, e.big ? .2 : .08, e.big ? 1.1 : .5); noise(0, .05, 'bandpass', e.big ? 900 : 1300, 480, .8, e.big ? .9 : .4); if (e.full && e.big) { thump(.02, 90, 28, .4, 1.2); noise(.02, .25, 'lowpass', 700, 160, .7, .6, .02); } },
   blink: () => { noise(0, .16, 'bandpass', 2400, 500, 1.2, .4, .02, .7, .4); thump(0, 140, 60, .08, .4); }, moonstep: () => { noise(0, .3, 'bandpass', 700, 3400, 1.1, .6, .04, 1, .3); }, sheathe: () => { noise(.02, .22, 'highpass', 2600, 5200, .8, .14, .05); modes(.26, [[2600, .5, .05], [4100, .35, .04]], .4); }, mooncut: () => { modes(0, BLADE, .22, 1.15); noise(0, .1, 'bandpass', 3200, 1600, 1.4, .3); },
   toll: () => { for (const [f, g, d] of [[164, 1, 2.6], [329, .7, 2], [391, .5, 1.6], [493, .4, 1.3], [780, .25, .9]]) modes(0, [[f, g, d]], .5); thump(0, 80, 28, .5, 1.2); }, bash: e => { thump(0, 150, 48, .16, 1); if (e.iron) modes(0, [[520, .7, .5], [1040, .5, .4], [1910, .35, .3], [3050, .2, .2]], .6); else modes(0, WOOD, .7, .8); },
   mill_crank: () => { for (let i = 0; i < 4; i++) { modes(i * .16, WOOD, .22, 1.25); noise(i * .16 + .05, .1, 'bandpass', 520, 900, 6, .2, .03); } }, mill_millstone: () => { noise(0, 1.5, 'lowpass', 520, 340, 1, .42, .35, .8); grains(.1, 26, 1.3, [500, 2600], .13, 2); modes(.7, WOOD, .14, .8); },

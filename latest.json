@@ -1,18 +1,17 @@
 {
- "build": 3,
- "name": "1.1.2: Heavy Handed",
+ "build": 4,
+ "name": "1.1.3: Bare Knuckle",
  "shell": 1,
  "notes": [
-  "Nine heavy attacks on right click, and a different move for every swing",
-  "Four new katanas: wooden, rustiron, iron and blightight",
-  "Shields are bigger and easier to find. Attack while blocking to bash",
-  "Land loads much faster when you fly",
-  "New title screen, and hair no longer pokes through helmets"
+  "The katana's heavy attack has its effects, and no more black squares",
+  "Fists: a six-punch combo",
+  "Right click with empty hands: the Haymaker",
+  "Furnaces show their grille on one side only in your inventory too"
  ],
  "files": [
   {
    "name": "audio.js",
-   "sha256": "2227d0bbc970794042f3699d35489ecdd8375cceb33030d402d2a07698e3d5b8"
+   "sha256": "e269c25b412f595110b52f2f099ab59f10b9544004600b3575b5e0b6225cc0f0"
   },
   {
    "name": "body.js",
@@ -36,11 +35,11 @@
   },
   {
    "name": "index.html",
-   "sha256": "60ef9d14b764a3ac8da69551a303d0bd57c1d86ff3a7c06c3444ba06c6dc63c5"
+   "sha256": "58d4fd2da0dff2f63e177b9aeec34f14a19066f5a021522889ab91c54fb862d7"
   },
   {
    "name": "items.js",
-   "sha256": "9ec6f162ea940acc0529d0e1b789823e2663c2a4c6879c03196185463a58aea0"
+   "sha256": "18403878111404e1fb70c3809cb0fa690a56081f0518e6649b159dcc132c23d8"
   },
   {
    "name": "king.js",
@@ -56,7 +55,7 @@
   },
   {
    "name": "main.js",
-   "sha256": "9b452e19b09b5aeb2b9ce5eaa7dd3d2a6eba6e895c03ae9410616c970292853a"
+   "sha256": "ec3cf39ea18ff16d4304ff111fbaf7c8d9d067a964e239777945d471d528834d"
   },
   {
    "name": "mill.js",
@@ -72,7 +71,7 @@
   },
   {
    "name": "moves.js",
-   "sha256": "68e42496c04a6a3108b5e416291759397df42bc303fb5ef7188d2e177fbda071"
+   "sha256": "e8c3a7c63b392d107858bdb45ad73f161f3ddbec92f853b203b2ecf2b9f7d059"
   },
   {
    "name": "pets.js",
@@ -88,7 +87,7 @@
   },
   {
    "name": "render.js",
-   "sha256": "c882771754dcb90297cca7b3ec47006069c4e97abec12c9e9261b1d9f5ee6377"
+   "sha256": "11b0e6dc78756aa5d9cf5ba5d7c0a759295c92ab65eb05f01eab4ea09060d6ce"
   },
   {
    "name": "saves.js",
@@ -96,7 +95,7 @@
   },
   {
    "name": "sim.js",
-   "sha256": "dcffe9daae621dcf63bae7767cb46b50664668f2384bd77e5b9b9add5b58fdef"
+   "sha256": "2e320db82c5dffb1feb67f90316f1421060425c0cf91bd85eeae271fa0733d27"
   },
   {
    "name": "spells.js",
@@ -104,7 +103,7 @@
   },
   {
    "name": "story.js",
-   "sha256": "497565d4ac60407d61bc58271a9d3900cda7a122f7daa33ecaca9a4473af9086"
+   "sha256": "523c52bf44c1d466ffd2e3b74faaaedf21be40b0d1f22794f7f0de251199d4a9"
   },
   {
    "name": "terrain.js",
@@ -112,7 +111,7 @@
   },
   {
    "name": "textures.js",
-   "sha256": "3f505008939a490305d35c2811ba3c8aef6ff7ed24b59eda52aff1b4aa7f3cf8"
+   "sha256": "0fd956bd0eb08648f4de9c9a091bdda6e4138889144c61d85b535bc38d31ca95"
   },
   {
    "name": "ui.js",
