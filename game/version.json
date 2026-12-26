@@ -1,7 +1,10 @@
 {
- "build": 1,
- "name": "1.0",
+ "build": 2,
+ "name": "1.1",
  "notes": [
-  "The game now updates itself"
+  "Mills and machines: windmills, waterwheels, shafts, gearboxes and a hand crank",
+  "Millstone, sawmill, trip hammer, bellows, grindstone and hopper",
+  "Bread now takes three flour and any bucket of water. You keep the bucket",
+  "New guide chapter, Machines tab and five advancements"
  ]
 }

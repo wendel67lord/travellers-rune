@@ -1,14 +1,17 @@
 {
- "build": 1,
- "name": "1.0",
+ "build": 2,
+ "name": "1.1",
  "shell": 1,
  "notes": [
-  "The game now updates itself"
+  "Mills and machines: windmills, waterwheels, shafts, gearboxes and a hand crank",
+  "Millstone, sawmill, trip hammer, bellows, grindstone and hopper",
+  "Bread now takes three flour and any bucket of water. You keep the bucket",
+  "New guide chapter, Machines tab and five advancements"
  ],
  "files": [
   {
    "name": "audio.js",
-   "sha256": "87b7529bfe68456a3e659366f0683b21f03d69139689cec83406c4b72f2eecca"
+   "sha256": "b05574e2271e4f003c874b5388aaf5a192ac9749d1c947a7c6a6771a0c96714d"
   },
   {
    "name": "body.js",
@@ -28,11 +31,11 @@
   },
   {
    "name": "index.html",
-   "sha256": "e768291fcef8170fd8c6def269982dd0383e27f96a8c4f217eb1c8253dabe6d2"
+   "sha256": "a3b5f5092ac4ed55ff66a400ceabf8865e6525c1f1040164f790aa76dcd97bb1"
   },
   {
    "name": "items.js",
-   "sha256": "2e21d98aac6d383b702afda62e64e7fdcbf3db48aba4e45ab5c975c5d09a4600"
+   "sha256": "08ad8647b4ef87977baf8e49903c37dff19339e8c75e3d2ad2dfa2651e634473"
   },
   {
    "name": "king.js",
@@ -40,15 +43,23 @@
   },
   {
    "name": "life.js",
-   "sha256": "40cd18e6b1ceadb8bb77438a24e26a11d2c4a1b957320af5e7e3837085f7b96e"
+   "sha256": "8768b0a009078d0f4afac667aa46fb9d772666b20642af4587a745544e5a2936"
   },
   {
    "name": "main.js",
-   "sha256": "c9dc40d31162f7ed79ea194b418be0a4ea7835ac3f2d14ba1da08968dbad3507"
+   "sha256": "df1d634c46ab24669e141831ea66fa0290b44fd24a96ce16a3630d9f85d05f8d"
+  },
+  {
+   "name": "mill.js",
+   "sha256": "806c7a6ac8595294b2618d364aa990d42cec41982bba5651745c35ac6c830912"
+  },
+  {
+   "name": "millart.js",
+   "sha256": "175cd4b6d12c59f98893d48e7b1be260a1ff5c330e7b5c69f1cf62614d36501a"
   },
   {
    "name": "models.js",
-   "sha256": "d77d6df825fa564eecd8ad9377f51506fe556632705867dab2893dd2946b9639"
+   "sha256": "5c60398d9685630b562b6066c68d63585c4b9f24bae05aaf3bb5c7f6f70af8fb"
   },
   {
    "name": "pets.js",
@@ -72,7 +83,7 @@
   },
   {
    "name": "sim.js",
-   "sha256": "bbef67816e028546ebf6dd5bf67a6a1e798ce3077d62bd42024732e7aaee275d"
+   "sha256": "355e3890f314c4989086a2182c7b30a669f0aa6dae5de98e6146db9cdfb8c780"
   },
   {
    "name": "spells.js",
@@ -80,19 +91,19 @@
   },
   {
    "name": "story.js",
-   "sha256": "e0ce669c24e5f31a19ec6719394febd2a813ee150b8e39cc2bdd236b30773c6c"
+   "sha256": "eae25eabc027b0541c747226ce6ffb76b446f2d8f8db1064a132486c06af0847"
   },
   {
    "name": "terrain.js",
-   "sha256": "748807b87ccfb67da3da71aee2785fa0b138bf4a49e4aa8adc8d2b93f53b0da9"
+   "sha256": "7afd6778f1183d019861e8fbaa44ad2be4e241a276c2e49cdf64832e75218e1a"
   },
   {
    "name": "textures.js",
-   "sha256": "152ca86a12307103fc6a7a95d87c648dbf839f8d808de542048f14022c80feba"
+   "sha256": "3f505008939a490305d35c2811ba3c8aef6ff7ed24b59eda52aff1b4aa7f3cf8"
   },
   {
    "name": "ui.js",
-   "sha256": "0471d276241203b8d9280bdb7bacfeee43b8aefc01d7a2944da34ced55793788"
+   "sha256": "f8585374ffe8014c40037e3691127a83c1e29eb41b33f1eb1cb48023001d0083"
   },
   {
    "name": "worldgen.js",
