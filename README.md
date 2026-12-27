@@ -2,15 +2,17 @@
 
 A blocky dark fantasy survival game with a tilted camera. Medieval weapons, spells, bosses and a frozen Underworld.
 
-Current version: 1.1.4 "Greased Cogs"
+Current version: 1.1.4-5 "I'm Walkin' Here"
 
-## What is new in 1.1.4
+## What is new in 1.1.4-5
 
-- A new engine, much faster than before.
-- Now on Linux and Windows.
-- New menus.
-- Four quality settings: Potato, Fast, Balanced, Cinematic.
-- New saving.
+- A great new land with mountains, rivers, seas and 15 kinds of country. Worlds are 50,000, 100,000 or 200,000 blocks wide.
+- Far more plants, mushrooms, fallen trees and boulders, and new leaves.
+- Trees fall when you cut them. Shears, wool and saplings.
+- Snow that starts with the first snowfall, lies in layers, keeps footprints and melts near fire.
+- A calendar.
+
+The new land is only in new worlds. Worlds from 1.1.4 still open and keep their old land.
 
 ## What you need
 

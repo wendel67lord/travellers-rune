@@ -1,24 +1,24 @@
 {
- "build": 6,
- "name": "1.1.4: Greased Cogs",
+ "build": 7,
+ "name": "1.1.4-5: I'm Walkin' Here",
  "notes": [
-  "A whole new engine: much faster, and it runs on Windows too",
-  "A new look for every menu, and four quality settings",
-  "Crossed Runes show where a blow will land",
-  "Plants and animals make way when you walk through them",
-  "New, faster saving in a folder you can open"
+  "A great new land: mountains, rivers, seas and 15 kinds of country, in worlds up to 200,000 blocks wide",
+  "Grass, bushes, mushrooms, fallen trees and boulders everywhere, and new ragged leaves",
+  "Trees fall when you cut them. Shears, wool and saplings",
+  "Snow that comes with the first snowfall, lies in layers, keeps footprints and melts near fire",
+  "A calendar. The new land is for new worlds only"
  ],
  "launcher": 1,
  "files": {
   "linux": {
-   "path": "native/6/linux.gz",
-   "sha256": "83060bbc0fadcece90d488444cacb2426d9e7dc5d8299bb259b0829079225ea1",
-   "size": 2877132
+   "path": "native/7/linux.gz",
+   "sha256": "026c915610fbdd44ef57922c52dfe4577104803fd5b975786b4f268d024ff1f1",
+   "size": 3009615
   },
   "windows": {
-   "path": "native/6/windows.gz",
-   "sha256": "b5e360e5d34e48be41e2f64acbceb3f137f43df4ea82fc53b126416f0fd3a523",
-   "size": 2378497
+   "path": "native/7/windows.gz",
+   "sha256": "69cd8df9237787a71d6896c8b0d927dfadc935b130425ce76a366d98116b4afd",
+   "size": 2529439
   }
  }
 }
