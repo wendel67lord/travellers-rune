@@ -2,17 +2,18 @@
 
 A blocky dark fantasy survival game with a tilted camera. Medieval weapons, spells, bosses and a frozen Underworld.
 
-Current version: 1.1.4-5 "I'm Walkin' Here"
+Current version: 1.1.5 "Knuckle Up"
 
-## What is new in 1.1.4-5
+## What is new in 1.1.5
 
-- A great new land with mountains, rivers, seas and 15 kinds of country. Worlds are 50,000, 100,000 or 200,000 blocks wide.
-- Far more plants, mushrooms, fallen trees and boulders, and new leaves.
-- Trees fall when you cut them. Shears, wool and saplings.
-- Snow that starts with the first snowfall, lies in layers, keeps footprints and melts near fire.
-- A calendar.
+- Fights reward patience. Good timing hits harder, enemies lose their balance, and most weapons can parry.
+- Metal knuckles, and a running attack and a falling strike for every main weapon.
+- Chests and doors open and close, and movement is smoother.
+- Deeper, layered sound.
+- Snow creeps in slowly, colours are darker, and the first creatures have new looks.
+- A sort button, quick stack and a training dummy.
 
-The new land is only in new worlds. Worlds from 1.1.4 still open and keep their old land.
+Worlds from 1.1.4 and 1.1.4-5 open as before.
 
 ## What you need
 
@@ -62,7 +63,7 @@ Your saves stay in both cases.
 | Shift | Run |
 | Space | Jump |
 | R | Roll |
-| C | Shield |
+| C | Guard, with a shield or most weapons |
 | Left click | Attack or dig |
 | Right click | Use what you point at, or heavy attack |
 | F | Use what is nearest |

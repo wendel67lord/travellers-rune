@@ -1,24 +1,24 @@
 {
- "build": 7,
- "name": "1.1.4-5: I'm Walkin' Here",
+ "build": 9,
+ "name": "1.1.5: Knuckle Up",
  "notes": [
-  "A great new land: mountains, rivers, seas and 15 kinds of country, in worlds up to 200,000 blocks wide",
-  "Grass, bushes, mushrooms, fallen trees and boulders everywhere, and new ragged leaves",
-  "Trees fall when you cut them. Shears, wool and saplings",
-  "Snow that comes with the first snowfall, lies in layers, keeps footprints and melts near fire",
-  "A calendar. The new land is for new worlds only"
+  "Fights reward patience: timing, balance, parrying with most weapons, and ripostes",
+  "Metal knuckles, and a running and a falling attack for every weapon",
+  "Chests and doors open and close, and everything moves more softly",
+  "Deeper, layered sound. Snow creeps in slowly. Darker colours and new looks for the first creatures",
+  "Sort, quick stack and a training dummy"
  ],
  "launcher": 1,
  "files": {
   "linux": {
-   "path": "native/7/linux.gz",
-   "sha256": "026c915610fbdd44ef57922c52dfe4577104803fd5b975786b4f268d024ff1f1",
-   "size": 3009615
+   "path": "native/9/linux.gz",
+   "sha256": "9b1216333cce18445d3fd9ccb4a22a1a584ed9d7b9ca7ac59df1f6753f16578f",
+   "size": 3158440
   },
   "windows": {
-   "path": "native/7/windows.gz",
-   "sha256": "69cd8df9237787a71d6896c8b0d927dfadc935b130425ce76a366d98116b4afd",
-   "size": 2529439
+   "path": "native/9/windows.gz",
+   "sha256": "103e4a926ccddd1f7982eca4fae222b060d3f98a74736a40685270aabc7a0866",
+   "size": 2696151
   }
  }
 }

@@ -1,13 +1,13 @@
 {
- "build": 7,
- "name": "1.1.4-5: I'm Walkin' Here",
+ "build": 9,
+ "name": "1.1.5: Knuckle Up",
  "shell": 2,
  "notes": [
-  "A great new land: mountains, rivers, seas and 15 kinds of country, in worlds up to 200,000 blocks wide",
-  "Grass, bushes, mushrooms, fallen trees and boulders everywhere, and new ragged leaves",
-  "Trees fall when you cut them. Shears, wool and saplings",
-  "Snow that comes with the first snowfall, lies in layers, keeps footprints and melts near fire",
-  "A calendar. The new land is for new worlds only"
+  "Fights reward patience: timing, balance, parrying with most weapons, and ripostes",
+  "Metal knuckles, and a running and a falling attack for every weapon",
+  "Chests and doors open and close, and everything moves more softly",
+  "Deeper, layered sound. Snow creeps in slowly. Darker colours and new looks for the first creatures",
+  "Sort, quick stack and a training dummy"
  ],
  "files": []
 }
